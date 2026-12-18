@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hobo"
+  short_description: "Manage Hobo identities and remote development hosts"
+  default_prompt: "Use $hobo to preview the configuration of a development host and check its proxy."
