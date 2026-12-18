@@ -33,7 +33,7 @@ On a trusted controller, `hobo collect` writes a local candidate. Use `--ssh-pub
 
 ## Deploy and connect
 
-1. Check the trusted SSH alias and host key. Never disable host key checking. The Linux account needs Python 3.9+, Git, Bash and the required signing tools.
+1. Check the trusted SSH alias and host key. Never disable host key checking. Linux x64 and ARM64 targets need Git, Bash, awk, GNU coreutils and the required signing tools. A complete controller built with `cargo xtask build` transfers a temporary, checksum-verified helper under the target home for remote plans and changes. Check execution permissions there. Remote HTTPS checks require curl.
 2. Register with `hobo add dev --proxy 17897` only when registration is requested. The number is the remote loopback port. Omit it for a target without a proxy. Add `--login-key` only to manage login authorization.
 3. Preview `hobo deploy dev`. Check the account, changed files, proxy protocol, full login and signing fingerprints. Apply the reviewed changes with `--apply`. Automation uses `--authorize` for login changes and `--accept-signing` for signing changes. Do not infer these permissions from a general sync request.
 4. Recheck `hobo diff dev`. Use `hobo sync dev` for incremental changes. `sync --all` has a broader scope. For self-service use `hobo export dev -o bundle.json` on the controller and `hobo setup bundle.json` on the target. Preview before applying.
